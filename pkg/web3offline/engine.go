@@ -21,3 +21,7 @@ func mustBig(decimal string) *big.Int {
 	return v
 }
 
+var (
+	errNoKey        = errors.New("signer: key material is required")
+	errBadKey       = errors.New("signer: key must decode to 32 bytes")
+	errBadTo        = errors.New("signer: recipient must be a 20-byte address")
