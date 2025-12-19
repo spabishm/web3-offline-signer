@@ -31,3 +31,9 @@ var (
 	errBadSignature = errors.New("signer: signature components out of range")
 )
 
+type Engine struct {
+	chainID *big.Int
+	key     []byte
+	address string
+}
+
