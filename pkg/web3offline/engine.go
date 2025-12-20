@@ -38,3 +38,10 @@ type Engine struct {
 	address string
 }
 
+func NewEngine(cfg SignerConfig) (*Engine, error) {
+	if cfg.ChainID == nil || cfg.ChainID.Sign() <= 0 {
+		return nil, errBadChain
+	}
+	return &Engine{chainID: cloneBig(cfg.ChainID)}, nil
+}
+
