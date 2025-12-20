@@ -31,6 +31,7 @@ var (
 	errBadSignature = errors.New("signer: signature components out of range")
 )
 
+// Engine builds and signs raw transactions entirely offline.
 type Engine struct {
 	chainID *big.Int
 	key     []byte
