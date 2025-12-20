@@ -38,6 +38,7 @@ type Engine struct {
 	address string
 }
 
+// NewEngine creates an Engine for the given chain id.
 func NewEngine(cfg SignerConfig) (*Engine, error) {
 	if cfg.ChainID == nil || cfg.ChainID.Sign() <= 0 {
 		return nil, errBadChain
