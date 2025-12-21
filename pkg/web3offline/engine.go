@@ -60,5 +60,6 @@ func (e *Engine) WithKey(key []byte) (*Engine, error) {
 	return &next, nil
 }
 
+// ChainID reports the configured chain id.
 func (e *Engine) ChainID() *big.Int { return cloneBig(e.chainID) }
 
