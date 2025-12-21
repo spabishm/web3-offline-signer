@@ -63,3 +63,5 @@ func (e *Engine) WithKey(key []byte) (*Engine, error) {
 // ChainID reports the configured chain id.
 func (e *Engine) ChainID() *big.Int { return cloneBig(e.chainID) }
 
+func (e *Engine) Address() string { return e.address }
+
