@@ -66,3 +66,8 @@ func (e *Engine) ChainID() *big.Int { return cloneBig(e.chainID) }
 // Address reports the sender address derived from the attached key.
 func (e *Engine) Address() string { return e.address }
 
+func DeriveAddress(key []byte) string {
+	sum := sha256.Sum256(append([]byte("web3offline-address:"), key...))
+	return "0x" + hex.EncodeToString(sum[len(sum)-20:])
+}
+
