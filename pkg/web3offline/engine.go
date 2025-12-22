@@ -74,3 +74,17 @@ func DeriveAddress(key []byte) string {
 	return "0x" + hex.EncodeToString(sum[len(sum)-20:])
 }
 
+func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
+	out := tx
+	if out.ChainID == nil {
+		out.ChainID = cloneBig(e.chainID)
+	}
+	if out.ChainID.Sign() <= 0 {
+		return out, errBadChain
+	}
+	if out.Value == nil {
+		out.Value = big.NewInt(0)
+	}
+	if out.Value.Sign() < 0 {
+		return out, errBadValue
+	}
