@@ -125,6 +125,7 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	return out, nil
 }
 
+// SigningHash returns the digest that is signed for the transaction.
 func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
 	norm, err := e.Normalize(tx)
 	if err != nil {
