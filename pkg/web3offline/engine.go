@@ -74,6 +74,7 @@ func DeriveAddress(key []byte) string {
 	return "0x" + hex.EncodeToString(sum[len(sum)-20:])
 }
 
+// Normalize fills defaults and validates the transaction fields.
 func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	out := tx
 	if out.ChainID == nil {
