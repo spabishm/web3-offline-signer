@@ -125,3 +125,13 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	return out, nil
 }
 
+func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
+	norm, err := e.Normalize(tx)
+	if err != nil {
+		return nil, err
+	}
+	payload := encodePayload(norm, true)
+	sum := sha256.Sum256(payload)
+	return sum[:], nil
+}
+
