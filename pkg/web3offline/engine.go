@@ -110,3 +110,17 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 		if out.Priority.Cmp(out.MaxFee) > 0 {
 			return out, fmt.Errorf("signer: priority fee exceeds max fee")
 		}
+	default:
+		return out, errBadKind
+	}
+	if out.To != "" {
+		addr, err := decodeAddress(out.To)
+		if err != nil {
+			return out, err
+		}
+		out.To = "0x" + hex.EncodeToString(addr)
+	}
+	out.Data = cloneBytes(out.Data)
+	return out, nil
+}
+
