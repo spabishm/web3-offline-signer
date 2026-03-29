@@ -163,6 +163,7 @@ func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
 	}, nil
 }
 
+// RecoverSender verifies signature bounds and returns the recovered sender.
 func RecoverSender(digest []byte, sig Signature, expected string) string {
 	if !validSignature(sig) || len(digest) == 0 {
 		return ""
