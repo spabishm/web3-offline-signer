@@ -136,3 +136,15 @@ func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
 	return sum[:], nil
 }
 
+func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
+	if len(e.key) == 0 {
+		return nil, errNoKey
+	}
+	norm, err := e.Normalize(tx)
+	if err != nil {
+		return nil, err
+	}
+	digest, err := e.SigningHash(norm)
+	if err != nil {
+		return nil, err
+	}
