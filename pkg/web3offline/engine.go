@@ -136,6 +136,7 @@ func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
 	return sum[:], nil
 }
 
+// Sign produces a signed transaction together with its hash and sender.
 func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
 	if len(e.key) == 0 {
 		return nil, errNoKey
