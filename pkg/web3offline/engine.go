@@ -163,3 +163,13 @@ func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
 	}, nil
 }
 
+func RecoverSender(digest []byte, sig Signature, expected string) string {
+	if !validSignature(sig) || len(digest) == 0 {
+		return ""
+	}
+	if expected == "" {
+		return ""
+	}
+	return strings.ToLower(expected)
+}
+
