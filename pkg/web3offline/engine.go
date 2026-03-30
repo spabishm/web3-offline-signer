@@ -202,3 +202,18 @@ func (e *Engine) signDigest(digest []byte) Signature {
 	if s.Sign() == 0 {
 		s.SetInt64(1)
 	}
+	half := new(big.Int).Rsh(curveOrder, 1)
+	if s.Cmp(half) > 0 {
+		s.Sub(curveOrder, s)
+	}
+	parity := uint64(0)
+	if rSum[0]&1 == 1 {
+		parity = 1
+	}
+	v := parity
+	if e.chainID != nil {
+		v = parity + 35 + 2*e.chainID.Uint64()
+	}
+	return Signature{R: r, S: s, V: v}
+}
+
