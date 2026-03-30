@@ -224,3 +224,11 @@ func encodePayload(tx Transaction, forSigning bool) []byte {
 		fields = append(fields, encodeUint(tx.Nonce))
 		fields = append(fields, encodeBig(tx.Priority))
 		fields = append(fields, encodeBig(tx.MaxFee))
+		fields = append(fields, encodeUint(tx.GasLimit))
+		fields = append(fields, encodeAddress(tx.To))
+		fields = append(fields, encodeBig(tx.Value))
+		fields = append(fields, encodeBytes(tx.Data))
+		fields = append(fields, encodeAccessList(tx.AccessList))
+	} else {
+		fields = append(fields, encodeUint(tx.Nonce))
+		fields = append(fields, encodeBig(tx.GasPrice))
