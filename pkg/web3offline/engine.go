@@ -249,3 +249,11 @@ func encodePayload(tx Transaction, forSigning bool) []byte {
 	return encodeList(fields)
 }
 
+func encodeSignature(sig Signature) []byte {
+	return encodeList([][]byte{
+		encodeBig(sig.R),
+		encodeBig(sig.S),
+		encodeUint(sig.V),
+	})
+}
+
