@@ -241,3 +241,11 @@ func encodePayload(tx Transaction, forSigning bool) []byte {
 			if tx.ChainID != nil {
 				chain = tx.ChainID.Uint64()
 			}
+			fields = append(fields, encodeUint(chain))
+			fields = append(fields, encodeUint(0))
+			fields = append(fields, encodeUint(0))
+		}
+	}
+	return encodeList(fields)
+}
+
