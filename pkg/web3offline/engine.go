@@ -271,3 +271,10 @@ func encodeUint(v uint64) []byte {
 	return encodeBig(new(big.Int).SetUint64(v))
 }
 
+func encodeBig(v *big.Int) []byte {
+	if v == nil || v.Sign() == 0 {
+		return encodeBytes(nil)
+	}
+	return encodeBytes(v.Bytes())
+}
+
