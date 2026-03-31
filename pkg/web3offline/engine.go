@@ -257,3 +257,10 @@ func encodeSignature(sig Signature) []byte {
 	})
 }
 
+func appendRlp(prefix []byte, tail []byte) []byte {
+	body := make([]byte, 0, len(prefix)+len(tail))
+	body = append(body, prefix...)
+	body = append(body, tail...)
+	return encodeBytes(body)
+}
+
