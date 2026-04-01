@@ -278,3 +278,14 @@ func encodeBig(v *big.Int) []byte {
 	return encodeBytes(v.Bytes())
 }
 
+func encodeAddress(addr string) []byte {
+	if addr == "" {
+		return encodeBytes(nil)
+	}
+	decoded, err := decodeAddress(addr)
+	if err != nil {
+		return encodeBytes(nil)
+	}
+	return encodeBytes(decoded)
+}
+
