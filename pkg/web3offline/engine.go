@@ -392,3 +392,14 @@ func FormatJSON(signed *SignedTransaction) ([]byte, error) {
 		Sender    string `json:"sender"`
 		Raw       string `json:"raw"`
 		Signature struct {
+			R string `json:"r"`
+			S string `json:"s"`
+			V uint64 `json:"v"`
+		} `json:"signature"`
+	}{Kind: signed.Kind, Hash: signed.Hash, Sender: signed.Sender, Raw: "0x" + hex.EncodeToString(signed.Raw)}
+	view.Signature.R = hex.EncodeToString(signed.Signature.R.Bytes())
+	view.Signature.S = hex.EncodeToString(signed.Signature.S.Bytes())
+	view.Signature.V = signed.Signature.V
+	return json.MarshalIndent(view, "", "  ")
+}
+
