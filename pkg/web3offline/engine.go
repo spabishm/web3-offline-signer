@@ -382,6 +382,7 @@ func decodeHexChecked(s string) ([]byte, error) {
 	return hex.DecodeString(trimmed)
 }
 
+// FormatJSON renders the signed transaction as indented JSON.
 func FormatJSON(signed *SignedTransaction) ([]byte, error) {
 	if signed == nil {
 		return nil, errors.New("signer: signed transaction is nil")
