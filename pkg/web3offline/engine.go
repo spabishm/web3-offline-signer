@@ -404,3 +404,9 @@ func FormatJSON(signed *SignedTransaction) ([]byte, error) {
 	return json.MarshalIndent(view, "", "  ")
 }
 
+func FormatRLP(signed *SignedTransaction) string {
+	if signed == nil {
+		return ""
+	}
+	return "0x" + hex.EncodeToString(signed.Raw)
+}
