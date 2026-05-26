@@ -366,3 +366,11 @@ func decodeAddress(addr string) ([]byte, error) {
 	return raw, nil
 }
 
+func decodeHex(s string) []byte {
+	raw, err := decodeHexChecked(s)
+	if err != nil {
+		return nil
+	}
+	return raw
+}
+
