@@ -374,3 +374,11 @@ func decodeHex(s string) []byte {
 	return raw
 }
 
+func decodeHexChecked(s string) ([]byte, error) {
+	trimmed := strings.TrimPrefix(strings.TrimSpace(s), "0x")
+	if len(trimmed)%2 != 0 {
+		trimmed = "0" + trimmed
+	}
+	return hex.DecodeString(trimmed)
+}
+
