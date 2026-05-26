@@ -355,3 +355,14 @@ func encodeAccessList(list []AccessTuple) []byte {
 	return encodeList(items)
 }
 
+func decodeAddress(addr string) ([]byte, error) {
+	raw, err := decodeHexChecked(addr)
+	if err != nil {
+		return nil, errBadTo
+	}
+	if len(raw) != 20 {
+		return nil, errBadTo
+	}
+	return raw, nil
+}
+
