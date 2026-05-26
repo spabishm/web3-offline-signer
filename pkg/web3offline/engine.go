@@ -382,3 +382,13 @@ func decodeHexChecked(s string) ([]byte, error) {
 	return hex.DecodeString(trimmed)
 }
 
+func FormatJSON(signed *SignedTransaction) ([]byte, error) {
+	if signed == nil {
+		return nil, errors.New("signer: signed transaction is nil")
+	}
+	view := struct {
+		Kind      TxKind `json:"kind"`
+		Hash      string `json:"hash"`
+		Sender    string `json:"sender"`
+		Raw       string `json:"raw"`
+		Signature struct {
