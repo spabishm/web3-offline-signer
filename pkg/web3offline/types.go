@@ -31,6 +31,7 @@ type Transaction struct {
 	AccessList []AccessTuple
 }
 
+// SignedTransaction is the result of signing a transaction.
 type SignedTransaction struct {
 	Kind      TxKind
 	Raw       []byte
