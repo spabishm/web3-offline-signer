@@ -10,3 +10,8 @@ const (
 	KindEIP1559 TxKind = "eip1559"
 )
 
+type AccessTuple struct {
+	Address string
+	Storage []string
+}
+
