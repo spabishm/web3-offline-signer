@@ -47,3 +47,7 @@ type Signature struct {
 	V uint64
 }
 
+type SignerConfig struct {
+	ChainID *big.Int
+}
+
