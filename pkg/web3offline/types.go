@@ -16,3 +16,17 @@ type AccessTuple struct {
 	Storage []string
 }
 
+type Transaction struct {
+	Kind       TxKind
+	ChainID    *big.Int
+	Nonce      uint64
+	GasLimit   uint64
+	GasPrice   *big.Int
+	MaxFee     *big.Int
+	Priority   *big.Int
+	To         string
+	Value      *big.Int
+	Data       []byte
+	AccessList []AccessTuple
+}
+
