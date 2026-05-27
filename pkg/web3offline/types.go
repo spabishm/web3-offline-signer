@@ -10,6 +10,7 @@ const (
 	KindEIP1559 TxKind = "eip1559"
 )
 
+// AccessTuple is one entry of an EIP-2930 access list.
 type AccessTuple struct {
 	Address string
 	Storage []string
