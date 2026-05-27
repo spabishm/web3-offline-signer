@@ -31,3 +31,11 @@ type Transaction struct {
 	AccessList []AccessTuple
 }
 
+type SignedTransaction struct {
+	Kind      TxKind
+	Raw       []byte
+	Hash      string
+	Sender    string
+	Signature Signature
+}
+
