@@ -16,6 +16,7 @@ type AccessTuple struct {
 	Storage []string
 }
 
+// Transaction holds the offline-buildable transaction fields.
 type Transaction struct {
 	Kind       TxKind
 	ChainID    *big.Int
