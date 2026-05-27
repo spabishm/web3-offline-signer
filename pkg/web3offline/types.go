@@ -52,3 +52,10 @@ type SignerConfig struct {
 	ChainID *big.Int
 }
 
+func cloneBig(v *big.Int) *big.Int {
+	if v == nil {
+		return nil
+	}
+	return new(big.Int).Set(v)
+}
+
