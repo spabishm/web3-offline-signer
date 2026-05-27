@@ -59,3 +59,11 @@ func cloneBig(v *big.Int) *big.Int {
 	return new(big.Int).Set(v)
 }
 
+func cloneBytes(b []byte) []byte {
+	if b == nil {
+		return nil
+	}
+	out := make([]byte, len(b))
+	copy(out, b)
+	return out
+}
