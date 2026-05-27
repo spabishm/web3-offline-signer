@@ -47,6 +47,7 @@ type Signature struct {
 	V uint64
 }
 
+// SignerConfig configures an Engine instance.
 type SignerConfig struct {
 	ChainID *big.Int
 }
