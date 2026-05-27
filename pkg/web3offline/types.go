@@ -40,3 +40,9 @@ type SignedTransaction struct {
 	Signature Signature
 }
 
+type Signature struct {
+	R *big.Int
+	S *big.Int
+	V uint64
+}
+
