@@ -40,6 +40,7 @@ type SignedTransaction struct {
 	Signature Signature
 }
 
+// Signature carries the r, s, v components of a secp256k1 signature.
 type Signature struct {
 	R *big.Int
 	S *big.Int
