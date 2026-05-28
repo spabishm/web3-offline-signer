@@ -130,3 +130,10 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 	return tx, nil
 }
 
+func parseBig(s string) *big.Int {
+	v, ok := new(big.Int).SetString(strings.TrimPrefix(strings.TrimSpace(s), "0x"), 0)
+	if !ok {
+		return big.NewInt(0)
+	}
+	return v
+}
