@@ -96,3 +96,12 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 		Value    string `json:"value"`
 		Data     string `json:"data"`
 	}
+	if err := json.Unmarshal(payload, &raw); err != nil {
+		return web3offline.Transaction{}, err
+	}
+	tx := web3offline.Transaction{
+		Kind:     web3offline.TxKind(raw.Kind),
+		Nonce:    raw.Nonce,
+		GasLimit: raw.GasLimit,
+		To:       raw.To,
+	}
