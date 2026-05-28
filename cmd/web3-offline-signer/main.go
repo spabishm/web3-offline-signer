@@ -48,3 +48,15 @@ func runSign(args []string) error {
 	if err != nil {
 		return err
 	}
+	tx, err := decodeTransaction(payload)
+	if err != nil {
+		return err
+	}
+	key, err := hex.DecodeString(strings.TrimPrefix(strings.TrimSpace(*keyHex), "0x"))
+	if err != nil {
+		return fmt.Errorf("invalid key hex: %w", err)
+	}
+	engine, err := web3offline.NewEngine(web3offline.SignerConfig{ChainID: big.NewInt(1)})
+	if err != nil {
+		return err
+	}
