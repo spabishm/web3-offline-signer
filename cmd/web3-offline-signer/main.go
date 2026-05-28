@@ -83,3 +83,9 @@ func runSign(args []string) error {
 	return nil
 }
 
+func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
+	var raw struct {
+		Kind     string `json:"kind"`
+		ChainID  string `json:"chainId"`
+		Nonce    uint64 `json:"nonce"`
+		GasLimit uint64 `json:"gasLimit"`
