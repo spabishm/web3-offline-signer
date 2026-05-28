@@ -60,3 +60,26 @@ func runSign(args []string) error {
 	if err != nil {
 		return err
 	}
+	engine, err = engine.WithKey(key)
+	if err != nil {
+		return err
+	}
+	signed, err := engine.Sign(tx)
+	if err != nil {
+		return err
+	}
+	switch *format {
+	case "json":
+		out, err := web3offline.FormatJSON(signed)
+		if err != nil {
+			return err
+		}
+		fmt.Println(string(out))
+	case "rlp":
+		fmt.Println(web3offline.FormatRLP(signed))
+	default:
+		return fmt.Errorf("unsupported format %q", *format)
+	}
+	return nil
+}
+
