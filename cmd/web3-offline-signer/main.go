@@ -89,3 +89,10 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 		ChainID  string `json:"chainId"`
 		Nonce    uint64 `json:"nonce"`
 		GasLimit uint64 `json:"gasLimit"`
+		GasPrice string `json:"gasPrice"`
+		MaxFee   string `json:"maxFeePerGas"`
+		Priority string `json:"maxPriorityFeePerGas"`
+		To       string `json:"to"`
+		Value    string `json:"value"`
+		Data     string `json:"data"`
+	}
