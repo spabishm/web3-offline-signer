@@ -105,3 +105,15 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 		GasLimit: raw.GasLimit,
 		To:       raw.To,
 	}
+	if raw.ChainID != "" {
+		tx.ChainID = parseBig(raw.ChainID)
+	}
+	if raw.GasPrice != "" {
+		tx.GasPrice = parseBig(raw.GasPrice)
+	}
+	if raw.MaxFee != "" {
+		tx.MaxFee = parseBig(raw.MaxFee)
+	}
+	if raw.Priority != "" {
+		tx.Priority = parseBig(raw.Priority)
+	}
