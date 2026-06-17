@@ -21,3 +21,15 @@ func main() {
 
 func run(args []string) error {
 	if len(args) == 0 {
+		return fmt.Errorf("usage: web3-offline sign <tx.json> [--key-hex <hex>] [--format json|rlp]")
+	}
+	switch args[0] {
+	case "version":
+		fmt.Println("web3-offline-signer v1.0.0")
+		return nil
+	case "sign":
+		return runSign(args[1:])
+	default:
+		return fmt.Errorf("unknown command %q", args[0])
+	}
+}
