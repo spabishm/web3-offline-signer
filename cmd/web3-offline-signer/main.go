@@ -33,3 +33,14 @@ func run(args []string) error {
 		return fmt.Errorf("unknown command %q", args[0])
 	}
 }
+
+func runSign(args []string) error {
+	fs := flag.NewFlagSet("sign", flag.ContinueOnError)
+	keyHex := fs.String("key-hex", "", "signing key as hex")
+	format := fs.String("format", "json", "output format: json or rlp")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 1 {
+		return fmt.Errorf("sign requires exactly one transaction file")
+	}
