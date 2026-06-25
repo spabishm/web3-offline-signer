@@ -44,3 +44,15 @@ func runSign(args []string) error {
 	if fs.NArg() != 1 {
 		return fmt.Errorf("sign requires exactly one transaction file")
 	}
+	payload, err := os.ReadFile(fs.Arg(0))
+	if err != nil {
+		return err
+	}
+	tx, err := decodeTransaction(payload)
+	if err != nil {
+		return err
+	}
+	key, err := hex.DecodeString(strings.TrimPrefix(strings.TrimSpace(*keyHex), "0x"))
+	if err != nil {
+		return fmt.Errorf("invalid key hex: %w", err)
+	}
