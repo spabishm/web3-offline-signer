@@ -56,3 +56,15 @@ func runSign(args []string) error {
 	if err != nil {
 		return fmt.Errorf("invalid key hex: %w", err)
 	}
+	engine, err := web3offline.NewEngine(web3offline.SignerConfig{ChainID: big.NewInt(1)})
+	if err != nil {
+		return err
+	}
+	engine, err = engine.WithKey(key)
+	if err != nil {
+		return err
+	}
+	signed, err := engine.Sign(tx)
+	if err != nil {
+		return err
+	}
