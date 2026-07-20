@@ -79,3 +79,15 @@ func runSign(args []string) error {
 		fmt.Println(web3offline.FormatRLP(signed))
 	default:
 		return fmt.Errorf("unsupported format %q", *format)
+	}
+	return nil
+}
+
+func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
+	var raw struct {
+		Kind     string `json:"kind"`
+		ChainID  string `json:"chainId"`
+		Nonce    uint64 `json:"nonce"`
+		GasLimit uint64 `json:"gasLimit"`
+		GasPrice string `json:"gasPrice"`
+		MaxFee   string `json:"maxFeePerGas"`
