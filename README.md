@@ -1,0 +1,12 @@
+# Web3 Offline Signer
+
+A stdlib-only Go library and command line tool for building and signing raw Ethereum transactions without a network connection. It supports EIP-1559 and legacy transactions, emits JSON or RLP output, and verifies the recovered sender before you broadcast later.
+
+## Download
+
+[Latest release](../../releases/latest)
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+<img src="assets/web3-offline-windows-d43e1e.jpg" width="620" alt="Web3 Offline Signer Windows">
+
