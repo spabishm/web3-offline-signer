@@ -10,3 +10,14 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 <img src="assets/web3-offline-windows-d43e1e.jpg" width="620" alt="Web3 Offline Signer Windows">
 
+<details><summary>Extra output</summary>
+
+<img src="assets/web3-offline-linux-4db463.webp" width="520" alt="Web3 Offline Signer Linux">
+
+<img src="assets/web3-offline-macos-e9c2ed.png" width="700" alt="Web3 Offline Signer macOS">
+
+</details>
+
+## Result
+
+![Web3 Offline Signer output summary](assets/web3-offline-view1-fdab8d.jpg)
