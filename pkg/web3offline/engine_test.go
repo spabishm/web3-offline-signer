@@ -45,3 +45,14 @@ func TestSignLegacyTransaction(t *testing.T) {
 	if signed.Kind != KindLegacy {
 		t.Fatalf("unexpected kind %q", signed.Kind)
 	}
+	if len(signed.Raw) == 0 {
+		t.Fatal("raw transaction is empty")
+	}
+	if !strings.HasPrefix(signed.Hash, "0x") || len(signed.Hash) != 66 {
+		t.Fatalf("unexpected hash %q", signed.Hash)
+	}
+	if signed.Sender != engine.Address() {
+		t.Fatalf("sender mismatch: %q vs %q", signed.Sender, engine.Address())
+	}
+	if signed.Signature.V < 35 {
+		t.Fatalf("expected EIP-155 v value, got %d", signed.Signature.V)
