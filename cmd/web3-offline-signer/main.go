@@ -102,3 +102,15 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 	tx := web3offline.Transaction{
 		Kind:     web3offline.TxKind(raw.Kind),
 		Nonce:    raw.Nonce,
+		GasLimit: raw.GasLimit,
+		To:       raw.To,
+	}
+	if raw.ChainID != "" {
+		tx.ChainID = parseBig(raw.ChainID)
+	}
+	if raw.GasPrice != "" {
+		tx.GasPrice = parseBig(raw.GasPrice)
+	}
+	if raw.MaxFee != "" {
+		tx.MaxFee = parseBig(raw.MaxFee)
+	}
