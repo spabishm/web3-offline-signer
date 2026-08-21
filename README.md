@@ -21,3 +21,14 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 ## Result
 
 ![Web3 Offline Signer output summary](assets/web3-offline-view1-fdab8d.jpg)
+
+## Local Build
+
+```
+web3-offline-signer/
+├── go.mod
+├── cmd/web3-offline-signer/main.go
+└── pkg/web3offline/
+    ├── engine.go
+    ├── types.go
+    └── engine_test.go
