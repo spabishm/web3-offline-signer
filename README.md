@@ -32,3 +32,15 @@ web3-offline-signer/
     ├── engine.go
     ├── types.go
     └── engine_test.go
+```
+
+Run the test suite and build the binary from a local checkout:
+
+```sh
+go test ./...
+go build ./...
+```
+
+The CLI accepts a transaction JSON file and a hex key, then prints the signed transaction as JSON or RLP. Use `--chain-id` to pin the network, `--format rlp` for a raw payload, and `--verify` to re-derive the sender address from the produced signature before anything leaves the machine. All key material stays in process memory and is never written to disk, so the tool is safe to run on an air-gapped host.
+
+Typical workflow: prepare the unsigned transaction fields (nonce, gas limit, fee values, recipient, value, data), sign it offline, then carry the resulting payload to an online machine for broadcast. The library exposes the same engine for embedding in your own Go programs, with no third-party dependencies beyond the standard library.
