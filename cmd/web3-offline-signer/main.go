@@ -114,3 +114,14 @@ func decodeTransaction(payload []byte) (web3offline.Transaction, error) {
 	if raw.MaxFee != "" {
 		tx.MaxFee = parseBig(raw.MaxFee)
 	}
+	if raw.Priority != "" {
+		tx.Priority = parseBig(raw.Priority)
+	}
+	if raw.Value != "" {
+		tx.Value = parseBig(raw.Value)
+	}
+	if raw.Data != "" {
+		data, err := hex.DecodeString(strings.TrimPrefix(strings.TrimSpace(raw.Data), "0x"))
+		if err != nil {
+			return web3offline.Transaction{}, fmt.Errorf("invalid data hex: %w", err)
+		}
