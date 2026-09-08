@@ -56,3 +56,15 @@ func TestSignLegacyTransaction(t *testing.T) {
 	}
 	if signed.Signature.V < 35 {
 		t.Fatalf("expected EIP-155 v value, got %d", signed.Signature.V)
+	}
+	if !validSignature(signed.Signature) {
+		t.Fatal("signature failed range validation")
+	}
+	again, err := engine.Sign(tx)
+	if err != nil {
+		t.Fatalf("second sign: %v", err)
+	}
+	if !bytes.Equal(signed.Raw, again.Raw) {
+		t.Fatal("signing is not deterministic")
+	}
+}
