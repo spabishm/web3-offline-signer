@@ -8,3 +8,11 @@ import (
 	"testing"
 )
 
+func testKey() []byte {
+	key, err := hex.DecodeString(strings.Repeat("1f", 32))
+	if err != nil {
+		panic(err)
+	}
+	return key
+}
+
