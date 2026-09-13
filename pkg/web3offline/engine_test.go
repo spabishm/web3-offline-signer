@@ -29,3 +29,19 @@ func TestSignLegacyTransaction(t *testing.T) {
 	if err != nil {
 		t.Fatalf("with key: %v", err)
 	}
+	tx := Transaction{
+		Kind:     KindLegacy,
+		Nonce:    7,
+		GasLimit: 21000,
+		GasPrice: big.NewInt(1000000000),
+		To:       testRecipient(),
+		Value:    big.NewInt(250000000000000000),
+		Data:     []byte{0xde, 0xad, 0xbe, 0xef},
+	}
+	signed, err := engine.Sign(tx)
+	if err != nil {
+		t.Fatalf("sign: %v", err)
+	}
+	if signed.Kind != KindLegacy {
+		t.Fatalf("unexpected kind %q", signed.Kind)
+	}
