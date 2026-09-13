@@ -32,3 +32,15 @@ type Transaction struct {
 }
 
 // SignedTransaction is the result of signing a transaction.
+type SignedTransaction struct {
+	Kind      TxKind
+	Raw       []byte
+	Hash      string
+	Sender    string
+	Signature Signature
+}
+
+// Signature carries the r, s, v components of a secp256k1 signature.
+type Signature struct {
+	R *big.Int
+	S *big.Int
