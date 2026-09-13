@@ -20,3 +20,12 @@ func testRecipient() string {
 	return "0x" + strings.Repeat("ab", 20)
 }
 
+func TestSignLegacyTransaction(t *testing.T) {
+	engine, err := NewEngine(SignerConfig{ChainID: big.NewInt(1)})
+	if err != nil {
+		t.Fatalf("new engine: %v", err)
+	}
+	engine, err = engine.WithKey(testKey())
+	if err != nil {
+		t.Fatalf("with key: %v", err)
+	}
