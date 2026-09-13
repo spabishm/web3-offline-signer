@@ -16,3 +16,7 @@ func testKey() []byte {
 	return key
 }
 
+func testRecipient() string {
+	return "0x" + strings.Repeat("ab", 20)
+}
+
