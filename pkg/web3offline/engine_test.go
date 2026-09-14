@@ -92,3 +92,14 @@ func TestSignEIP1559AndFormat(t *testing.T) {
 	if err != nil {
 		t.Fatalf("sign: %v", err)
 	}
+	if signed.Kind != KindEIP1559 {
+		t.Fatalf("unexpected kind %q", signed.Kind)
+	}
+	rlp := FormatRLP(signed)
+	if !strings.HasPrefix(rlp, "0x") || len(rlp) <= 2 {
+		t.Fatalf("unexpected rlp output %q", rlp)
+	}
+	jsonOut, err := FormatJSON(signed)
+	if err != nil {
+		t.Fatalf("format json: %v", err)
+	}
