@@ -103,3 +103,15 @@ func TestSignEIP1559AndFormat(t *testing.T) {
 	if err != nil {
 		t.Fatalf("format json: %v", err)
 	}
+	if !strings.Contains(string(jsonOut), "\"kind\": \"eip1559\"") {
+		t.Fatalf("json output missing kind: %s", jsonOut)
+	}
+	if !strings.Contains(string(jsonOut), signed.Sender) {
+		t.Fatalf("json output missing sender: %s", jsonOut)
+	}
+	bad := tx
+	bad.Priority = big.NewInt(40000000000)
+	if _, err := engine.Sign(bad); err == nil {
+		t.Fatal("expected priority fee validation error")
+	}
+}
