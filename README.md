@@ -6,3 +6,5 @@ A local-first Go CLI that signs Ethereum transactions from a JSON file without a
 
 [Latest release](../../releases/latest)
 
+Compatibility: Windows x64, macOS Universal, and Linux x86_64.
+
