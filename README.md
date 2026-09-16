@@ -18,3 +18,7 @@ Validation happens in layers. Addresses must be 20-byte hex, values and gas para
 
 Download the archive for your platform from the releases page and unpack it to a local directory. The binary is self-contained and requires no runtime installation.
 
+```sh
+web3-offline sign tx.json --key-hex 4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318
+```
+
