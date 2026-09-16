@@ -14,3 +14,7 @@ The tool reads a transaction description from disk, normalises it into the typed
 
 Validation happens in layers. Addresses must be 20-byte hex, values and gas parameters must parse as big integers via `math/big`, and the chain ID must be present so replay protection is deterministic. The engine then computes the signing hash over the canonical field ordering, derives the recoverable signature, and serialises the result. Output is either a structured JSON envelope containing the raw signed transaction, signature components, and hash, or a bare RLP hex string when `--format rlp` is requested. No key material is written to logs, and the process exits non-zero on any parse or validation failure so scripts can branch on status.
 
+## Getting Started
+
+Download the archive for your platform from the releases page and unpack it to a local directory. The binary is self-contained and requires no runtime installation.
+
