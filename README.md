@@ -24,3 +24,5 @@ web3-offline sign tx.json --key-hex 4c0883a69102937d6231471b5dbb6204fe5129617082
 
 Use `--format rlp` to emit a raw signed transaction ready for broadcasting from another host, and `version` to print the build identifier. The same web3 transaction signer binary runs unchanged on Windows, macOS, and Linux hosts.
 
+<img src="assets/web3-offline-windows-d43e1e.jpg" width="620" alt="Web3 Offline Signer Windows">
+
