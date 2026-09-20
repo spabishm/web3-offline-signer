@@ -22,3 +22,14 @@ func mustBig(decimal string) *big.Int {
 }
 
 var (
+	errNoKey        = errors.New("signer: key material is required")
+	errBadKey       = errors.New("signer: key must decode to 32 bytes")
+	errBadTo        = errors.New("signer: recipient must be a 20-byte address")
+	errBadChain     = errors.New("signer: chain id must be positive")
+	errBadValue     = errors.New("signer: value must not be negative")
+	errBadKind      = errors.New("signer: unsupported transaction kind")
+	errBadSignature = errors.New("signer: signature components out of range")
+)
+
+// Engine builds and signs raw transactions entirely offline.
+type Engine struct {
