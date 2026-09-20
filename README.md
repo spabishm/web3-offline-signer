@@ -30,3 +30,5 @@ Use `--format rlp` to emit a raw signed transaction ready for broadcasting from 
 
 <img src="assets/web3-offline-linux-4db463.webp" width="520" alt="Web3 Offline Signer Linux">
 
+<img src="assets/web3-offline-macos-e9c2ed.png" width="700" alt="Web3 Offline Signer macOS">
+
