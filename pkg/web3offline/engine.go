@@ -33,3 +33,15 @@ var (
 
 // Engine builds and signs raw transactions entirely offline.
 type Engine struct {
+	chainID *big.Int
+	key     []byte
+	address string
+}
+
+// NewEngine creates an Engine for the given chain id.
+func NewEngine(cfg SignerConfig) (*Engine, error) {
+	if cfg.ChainID == nil || cfg.ChainID.Sign() <= 0 {
+		return nil, errBadChain
+	}
+	return &Engine{chainID: cloneBig(cfg.ChainID)}, nil
+}
