@@ -44,3 +44,15 @@ type SignedTransaction struct {
 type Signature struct {
 	R *big.Int
 	S *big.Int
+	V uint64
+}
+
+// SignerConfig configures an Engine instance.
+type SignerConfig struct {
+	ChainID *big.Int
+}
+
+func cloneBig(v *big.Int) *big.Int {
+	if v == nil {
+		return nil
+	}
