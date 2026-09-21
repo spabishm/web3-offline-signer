@@ -34,3 +34,7 @@ Use `--format rlp` to emit a raw signed transaction ready for broadcasting from 
 
 </details>
 
+## Local Build
+
+Stack: go (go_pkg_cmd).
+
