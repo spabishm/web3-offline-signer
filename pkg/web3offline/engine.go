@@ -45,3 +45,15 @@ func NewEngine(cfg SignerConfig) (*Engine, error) {
 	}
 	return &Engine{chainID: cloneBig(cfg.ChainID)}, nil
 }
+
+// WithKey attaches key material to the engine and derives the sender address.
+func (e *Engine) WithKey(key []byte) (*Engine, error) {
+	if len(key) == 0 {
+		return nil, errNoKey
+	}
+	if len(key) != 32 {
+		return nil, errBadKey
+	}
+	next := *e
+	next.key = cloneBytes(key)
+	next.address = DeriveAddress(key)
