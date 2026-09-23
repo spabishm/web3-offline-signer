@@ -40,3 +40,12 @@ Stack: go (go_pkg_cmd).
 
 Project structure:
 
+```text
+.gitignore
+cmd/web3-offline-signer/main.go
+go.mod
+pkg/web3offline/engine.go
+pkg/web3offline/engine_test.go
+pkg/web3offline/types.go
+```
+
