@@ -51,3 +51,8 @@ pkg/web3offline/types.go
 
 Local build and test commands:
 
+```sh
+go build ./...
+go test ./...
+```
+
