@@ -68,3 +68,15 @@ func TestSignLegacyTransaction(t *testing.T) {
 		t.Fatal("signing is not deterministic")
 	}
 }
+
+func TestSignEIP1559AndFormat(t *testing.T) {
+	engine, err := NewEngine(SignerConfig{ChainID: big.NewInt(137)})
+	if err != nil {
+		t.Fatalf("new engine: %v", err)
+	}
+	engine, err = engine.WithKey(testKey())
+	if err != nil {
+		t.Fatalf("with key: %v", err)
+	}
+	tx := Transaction{
+		Kind:       KindEIP1559,
