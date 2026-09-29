@@ -57,3 +57,15 @@ func (e *Engine) WithKey(key []byte) (*Engine, error) {
 	next := *e
 	next.key = cloneBytes(key)
 	next.address = DeriveAddress(key)
+	return &next, nil
+}
+
+// ChainID reports the configured chain id.
+func (e *Engine) ChainID() *big.Int { return cloneBig(e.chainID) }
+
+// Address reports the sender address derived from the attached key.
+func (e *Engine) Address() string { return e.address }
+
+// DeriveAddress computes the deterministic sender address for a key.
+// The address is the last 20 bytes of a SHA-256 digest over the key material,
+// which keeps the derivation reproducible without external dependencies.
