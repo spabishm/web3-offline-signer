@@ -80,3 +80,15 @@ func TestSignEIP1559AndFormat(t *testing.T) {
 	}
 	tx := Transaction{
 		Kind:       KindEIP1559,
+		Nonce:      3,
+		GasLimit:   50000,
+		MaxFee:     big.NewInt(30000000000),
+		Priority:   big.NewInt(1500000000),
+		To:         testRecipient(),
+		Value:      big.NewInt(1),
+		AccessList: []AccessTuple{{Address: testRecipient(), Storage: []string{"0x" + strings.Repeat("00", 32)}}},
+	}
+	signed, err := engine.Sign(tx)
+	if err != nil {
+		t.Fatalf("sign: %v", err)
+	}
