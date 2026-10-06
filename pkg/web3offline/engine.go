@@ -81,3 +81,14 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 		out.ChainID = cloneBig(e.chainID)
 	}
 	if out.ChainID.Sign() <= 0 {
+		return out, errBadChain
+	}
+	if out.Value == nil {
+		out.Value = big.NewInt(0)
+	}
+	if out.Value.Sign() < 0 {
+		return out, errBadValue
+	}
+	if out.Kind == "" {
+		if out.MaxFee != nil || out.Priority != nil {
+			out.Kind = KindEIP1559
