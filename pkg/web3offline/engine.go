@@ -92,3 +92,15 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	if out.Kind == "" {
 		if out.MaxFee != nil || out.Priority != nil {
 			out.Kind = KindEIP1559
+		} else {
+			out.Kind = KindLegacy
+		}
+	}
+	switch out.Kind {
+	case KindLegacy:
+		if out.GasPrice == nil {
+			out.GasPrice = big.NewInt(0)
+		}
+	case KindEIP1559:
+		if out.MaxFee == nil {
+			out.MaxFee = big.NewInt(0)
