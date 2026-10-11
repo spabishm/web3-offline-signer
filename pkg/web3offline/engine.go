@@ -104,3 +104,15 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	case KindEIP1559:
 		if out.MaxFee == nil {
 			out.MaxFee = big.NewInt(0)
+		}
+		if out.Priority == nil {
+			out.Priority = big.NewInt(0)
+		}
+		if out.Priority.Cmp(out.MaxFee) > 0 {
+			return out, fmt.Errorf("signer: priority fee exceeds max fee")
+		}
+	default:
+		return out, errBadKind
+	}
+	if out.To != "" {
+		addr, err := decodeAddress(out.To)
