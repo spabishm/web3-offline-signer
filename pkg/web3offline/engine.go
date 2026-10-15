@@ -116,3 +116,15 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 	}
 	if out.To != "" {
 		addr, err := decodeAddress(out.To)
+		if err != nil {
+			return out, err
+		}
+		out.To = "0x" + hex.EncodeToString(addr)
+	}
+	out.Data = cloneBytes(out.Data)
+	return out, nil
+}
+
+// SigningHash returns the digest that is signed for the transaction.
+func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
+	norm, err := e.Normalize(tx)
