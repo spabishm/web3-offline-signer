@@ -128,3 +128,15 @@ func (e *Engine) Normalize(tx Transaction) (Transaction, error) {
 // SigningHash returns the digest that is signed for the transaction.
 func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
 	norm, err := e.Normalize(tx)
+	if err != nil {
+		return nil, err
+	}
+	payload := encodePayload(norm, true)
+	sum := sha256.Sum256(payload)
+	return sum[:], nil
+}
+
+// Sign produces a signed transaction together with its hash and sender.
+func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
+	if len(e.key) == 0 {
+		return nil, errNoKey
