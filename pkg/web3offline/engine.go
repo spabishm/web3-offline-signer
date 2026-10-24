@@ -140,3 +140,14 @@ func (e *Engine) SigningHash(tx Transaction) ([]byte, error) {
 func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
 	if len(e.key) == 0 {
 		return nil, errNoKey
+	}
+	norm, err := e.Normalize(tx)
+	if err != nil {
+		return nil, err
+	}
+	digest, err := e.SigningHash(norm)
+	if err != nil {
+		return nil, err
+	}
+	sig := e.signDigest(digest)
+	sender := RecoverSender(digest, sig, e.address)
