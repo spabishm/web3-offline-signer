@@ -151,3 +151,15 @@ func (e *Engine) Sign(tx Transaction) (*SignedTransaction, error) {
 	}
 	sig := e.signDigest(digest)
 	sender := RecoverSender(digest, sig, e.address)
+	raw := encodePayload(norm, false)
+	raw = appendRlp(raw, encodeSignature(sig))
+	hash := sha256.Sum256(raw)
+	return &SignedTransaction{
+		Kind:      norm.Kind,
+		Raw:       raw,
+		Hash:      "0x" + hex.EncodeToString(hash[:]),
+		Sender:    sender,
+		Signature: sig,
+	}, nil
+}
+
