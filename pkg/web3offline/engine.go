@@ -175,3 +175,15 @@ func RecoverSender(digest []byte, sig Signature, expected string) string {
 }
 
 func validSignature(sig Signature) bool {
+	if sig.R == nil || sig.S == nil {
+		return false
+	}
+	if sig.R.Sign() <= 0 || sig.S.Sign() <= 0 {
+		return false
+	}
+	if sig.R.Cmp(curveOrder) >= 0 || sig.S.Cmp(curveOrder) >= 0 {
+		return false
+	}
+	half := new(big.Int).Rsh(curveOrder, 1)
+	return sig.S.Cmp(half) <= 0
+}
