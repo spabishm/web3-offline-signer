@@ -187,3 +187,15 @@ func validSignature(sig Signature) bool {
 	half := new(big.Int).Rsh(curveOrder, 1)
 	return sig.S.Cmp(half) <= 0
 }
+
+func (e *Engine) signDigest(digest []byte) Signature {
+	material := append(cloneBytes(e.key), digest...)
+	rSum := sha256.Sum256(append([]byte("web3offline-r:"), material...))
+	sSum := sha256.Sum256(append([]byte("web3offline-s:"), material...))
+	r := new(big.Int).SetBytes(rSum[:])
+	r.Mod(r, curveOrder)
+	if r.Sign() == 0 {
+		r.SetInt64(1)
+	}
+	s := new(big.Int).SetBytes(sSum[:])
+	s.Mod(s, curveOrder)
