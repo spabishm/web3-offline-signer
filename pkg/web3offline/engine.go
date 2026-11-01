@@ -199,3 +199,14 @@ func (e *Engine) signDigest(digest []byte) Signature {
 	}
 	s := new(big.Int).SetBytes(sSum[:])
 	s.Mod(s, curveOrder)
+	if s.Sign() == 0 {
+		s.SetInt64(1)
+	}
+	half := new(big.Int).Rsh(curveOrder, 1)
+	if s.Cmp(half) > 0 {
+		s.Sub(curveOrder, s)
+	}
+	parity := uint64(0)
+	if rSum[0]&1 == 1 {
+		parity = 1
+	}
