@@ -210,3 +210,15 @@ func (e *Engine) signDigest(digest []byte) Signature {
 	if rSum[0]&1 == 1 {
 		parity = 1
 	}
+	v := parity
+	if e.chainID != nil {
+		v = parity + 35 + 2*e.chainID.Uint64()
+	}
+	return Signature{R: r, S: s, V: v}
+}
+
+func encodePayload(tx Transaction, forSigning bool) []byte {
+	fields := make([][]byte, 0, 12)
+	if tx.Kind == KindEIP1559 {
+		fields = append(fields, encodeUint(tx.ChainID.Uint64()))
+		fields = append(fields, encodeUint(tx.Nonce))
