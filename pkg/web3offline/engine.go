@@ -234,3 +234,15 @@ func encodePayload(tx Transaction, forSigning bool) []byte {
 		fields = append(fields, encodeBig(tx.GasPrice))
 		fields = append(fields, encodeUint(tx.GasLimit))
 		fields = append(fields, encodeAddress(tx.To))
+		fields = append(fields, encodeBig(tx.Value))
+		fields = append(fields, encodeBytes(tx.Data))
+		if forSigning || tx.ChainID != nil {
+			chain := uint64(0)
+			if tx.ChainID != nil {
+				chain = tx.ChainID.Uint64()
+			}
+			fields = append(fields, encodeUint(chain))
+			fields = append(fields, encodeUint(0))
+			fields = append(fields, encodeUint(0))
+		}
+	}
