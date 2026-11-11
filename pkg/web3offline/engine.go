@@ -258,3 +258,14 @@ func encodeSignature(sig Signature) []byte {
 }
 
 func appendRlp(prefix []byte, tail []byte) []byte {
+	body := make([]byte, 0, len(prefix)+len(tail))
+	body = append(body, prefix...)
+	body = append(body, tail...)
+	return encodeBytes(body)
+}
+
+func encodeUint(v uint64) []byte {
+	if v == 0 {
+		return encodeBytes(nil)
+	}
+	return encodeBig(new(big.Int).SetUint64(v))
