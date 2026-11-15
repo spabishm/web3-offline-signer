@@ -281,3 +281,15 @@ func encodeBig(v *big.Int) []byte {
 func encodeAddress(addr string) []byte {
 	if addr == "" {
 		return encodeBytes(nil)
+	}
+	decoded, err := decodeAddress(addr)
+	if err != nil {
+		return encodeBytes(nil)
+	}
+	return encodeBytes(decoded)
+}
+
+func encodeBytes(b []byte) []byte {
+	if len(b) == 1 && b[0] < 0x80 {
+		return []byte{b[0]}
+	}
