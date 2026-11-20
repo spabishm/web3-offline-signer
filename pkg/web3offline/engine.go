@@ -293,3 +293,15 @@ func encodeBytes(b []byte) []byte {
 	if len(b) == 1 && b[0] < 0x80 {
 		return []byte{b[0]}
 	}
+	if len(b) <= 55 {
+		out := make([]byte, 0, len(b)+1)
+		out = append(out, byte(0x80+len(b)))
+		out = append(out, b...)
+		return out
+	}
+	lenBytes := encodeLength(len(b))
+	out := make([]byte, 0, len(b)+1+len(lenBytes))
+	out = append(out, byte(0xb7+len(lenBytes)))
+	out = append(out, lenBytes...)
+	out = append(out, b...)
+	return out
