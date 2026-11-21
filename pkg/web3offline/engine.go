@@ -305,3 +305,15 @@ func encodeBytes(b []byte) []byte {
 	out = append(out, lenBytes...)
 	out = append(out, b...)
 	return out
+}
+
+func encodeList(items [][]byte) []byte {
+	body := make([]byte, 0, 64)
+	for _, item := range items {
+		body = append(body, item...)
+	}
+	if len(body) <= 55 {
+		out := make([]byte, 0, len(body)+1)
+		out = append(out, byte(0xc0+len(body)))
+		out = append(out, body...)
+		return out
