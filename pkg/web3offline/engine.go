@@ -317,3 +317,14 @@ func encodeList(items [][]byte) []byte {
 		out = append(out, byte(0xc0+len(body)))
 		out = append(out, body...)
 		return out
+	}
+	lenBytes := encodeLength(len(body))
+	out := make([]byte, 0, len(body)+1+len(lenBytes))
+	out = append(out, byte(0xf7+len(lenBytes)))
+	out = append(out, lenBytes...)
+	out = append(out, body...)
+	return out
+}
+
+func encodeLength(n int) []byte {
+	if n == 0 {
