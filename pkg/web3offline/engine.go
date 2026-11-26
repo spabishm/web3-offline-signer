@@ -328,3 +328,15 @@ func encodeList(items [][]byte) []byte {
 
 func encodeLength(n int) []byte {
 	if n == 0 {
+		return nil
+	}
+	var buf [8]byte
+	i := len(buf)
+	for n > 0 {
+		i--
+		buf[i] = byte(n & 0xff)
+		n >>= 8
+	}
+	return buf[i:]
+}
+
