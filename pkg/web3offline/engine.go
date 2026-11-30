@@ -340,3 +340,15 @@ func encodeLength(n int) []byte {
 	return buf[i:]
 }
 
+func encodeAccessList(list []AccessTuple) []byte {
+	items := make([][]byte, 0, len(list))
+	for _, entry := range list {
+		storage := make([][]byte, 0, len(entry.Storage))
+		for _, slot := range entry.Storage {
+			storage = append(storage, encodeBytes(decodeHex(slot)))
+		}
+		items = append(items, encodeList([][]byte{
+			encodeAddress(entry.Address),
+			encodeList(storage),
+		}))
+	}
