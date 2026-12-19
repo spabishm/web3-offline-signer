@@ -399,3 +399,15 @@ func FormatJSON(signed *SignedTransaction) ([]byte, error) {
 		} `json:"signature"`
 	}{Kind: signed.Kind, Hash: signed.Hash, Sender: signed.Sender, Raw: "0x" + hex.EncodeToString(signed.Raw)}
 	view.Signature.R = hex.EncodeToString(signed.Signature.R.Bytes())
+	view.Signature.S = hex.EncodeToString(signed.Signature.S.Bytes())
+	view.Signature.V = signed.Signature.V
+	return json.MarshalIndent(view, "", "  ")
+}
+
+// FormatRLP renders the signed transaction as a hex RLP string.
+func FormatRLP(signed *SignedTransaction) string {
+	if signed == nil {
+		return ""
+	}
+	return "0x" + hex.EncodeToString(signed.Raw)
+}
