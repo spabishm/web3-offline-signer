@@ -60,3 +60,5 @@ go test ./...
 
 Every successful run prints a deterministic summary: the transaction hash, the recovered sender address, the signature components, and the serialised payload. Re-running the same input with the same key produces byte-identical output, which makes the tool usable as a regression check inside a pipeline.
 
+![Web3 Offline Signer output summary](assets/web3-offline-view1-fdab8d.jpg)
+
