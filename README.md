@@ -64,3 +64,7 @@ Every successful run prints a deterministic summary: the transaction hash, the r
 
 ## FAQ
 
+### Does this tool ever contact a node or RPC endpoint?
+
+No. The binary performs no network calls at all. It reads a JSON transaction file, signs it locally, and writes the result to standard output. That design is what makes it a practical offline transaction signer for air-gapped laptops and sealed build environments.
+
