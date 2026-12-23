@@ -62,3 +62,5 @@ Every successful run prints a deterministic summary: the transaction hash, the r
 
 ![Web3 Offline Signer output summary](assets/web3-offline-view1-fdab8d.jpg)
 
+## FAQ
+
