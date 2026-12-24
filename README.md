@@ -68,3 +68,7 @@ Every successful run prints a deterministic summary: the transaction hash, the r
 
 No. The binary performs no network calls at all. It reads a JSON transaction file, signs it locally, and writes the result to standard output. That design is what makes it a practical offline transaction signer for air-gapped laptops and sealed build environments.
 
+### Can I use it as an ethereum transaction signer library?
+
+The `pkg/web3offline` package is importable, so you can call the engine directly from your own Go code instead of shelling out to the CLI. The exported types cover the transaction fields, the signing options, and the result envelope, which keeps embedding straightforward.
+
