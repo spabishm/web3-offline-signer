@@ -76,3 +76,7 @@ The `pkg/web3offline` package is importable, so you can call the engine directly
 
 A short Python script can sign a single transaction, but it usually depends on a web3 signer library github checkout plus a local toolchain. This repository ships one static Go binary with no interpreter, so the same command works on a clean machine and inside a locked-down runner.
 
+### Is the key ever written to disk?
+
+No. The key is supplied through `--key-hex` or the environment, decoded in memory, and discarded when the process exits. Nothing is logged, cached, or persisted, so no cleanup step is required after a signing run.
+
