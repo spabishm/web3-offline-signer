@@ -72,3 +72,7 @@ No. The binary performs no network calls at all. It reads a JSON transaction fil
 
 The `pkg/web3offline` package is importable, so you can call the engine directly from your own Go code instead of shelling out to the CLI. The exported types cover the transaction fields, the signing options, and the result envelope, which keeps embedding straightforward.
 
+### How does this compare to a raw transaction signer python script?
+
+A short Python script can sign a single transaction, but it usually depends on a web3 signer library github checkout plus a local toolchain. This repository ships one static Go binary with no interpreter, so the same command works on a clean machine and inside a locked-down runner.
+
