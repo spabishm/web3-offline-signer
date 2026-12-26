@@ -80,3 +80,10 @@ A short Python script can sign a single transaction, but it usually depends on a
 
 No. The key is supplied through `--key-hex` or the environment, decoded in memory, and discarded when the process exits. Nothing is logged, cached, or persisted, so no cleanup step is required after a signing run.
 
+## Operational Constraints
+
+- Signing is limited to legacy-style transaction fields; typed EIP-2718 envelopes are not produced by this build.
+- The CLI is single-shot: it signs one transaction file per invocation and does not batch.
+- Chain ID must be present in the input JSON; the tool will not guess a default.
+- Output is written to stdout only, so redirect it explicitly when capturing results.
+- Released under the MIT license; see `LICENSE` for the full terms.
