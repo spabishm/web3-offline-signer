@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"web3-offline-signer/pkg/web3offline"
+	"github.com/spabishm/web3-offline-signer/pkg/web3offline"
 )
 
 func main() {
